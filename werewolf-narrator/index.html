@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Night Werewolf Narrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #16213e;
+            --accent: #e94560;
+            --accent-glow: #ff6b6b;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+            --success: #4ecca3;
+            --warning: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f0f23 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px var(--accent-glow); }
+            to { text-shadow: 0 0 40px var(--accent-glow), 0 0 60px var(--accent); }
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .moon {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #fffde7 0%, #ffd54f 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #ffd54f;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .role-card.selected {
+            border-color: var(--success);
+            background: rgba(78, 204, 163, 0.15);
+        }
+
+        .role-card.team-werewolf { border-left: 4px solid #e94560; }
+        .role-card.team-village { border-left: 4px solid #4ecca3; }
+        .role-card.team-tanner { border-left: 4px solid #ffc107; }
+
+        .role-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .role-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .role-count {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .role-count button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .role-count button:hover {
+            transform: scale(1.1);
+        }
+
+        .role-count span {
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff6b6b 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .narrator-display {
+            display: none;
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .narrator-display.active {
+            display: block;
+        }
+
+        .narrator-role {
+            font-family: 'Creepster', cursive;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .narrator-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            animation: fadeIn 0.5s ease 0.2s both;
+        }
+
+        .narrator-timer {
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--warning);
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--success) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .role-queue {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .queue-item {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .queue-item.active {
+            background: var(--accent);
+            font-weight: 600;
+        }
+
+        .queue-item.done {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .settings-row label {
+            min-width: 150px;
+            color: var(--text-muted);
+        }
+
+        .settings-row input[type="range"] {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .settings-row select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            font-size: 1rem;
+            min-width: 200px;
+        }
+
+        .summary {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .summary h3 {
+            margin-bottom: 10px;
+            color: var(--success);
+        }
+
+        .summary-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .hidden { display: none !important; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .roles-grid { grid-template-columns: repeat(2, 1fr); }
+            .btn { padding: 12px 30px; font-size: 1rem; }
+            .narrator-role { font-size: 2rem; }
+            .narrator-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="moon"></div>
+
+    <div class="container">
+        <header>
+            <h1>One Night Werewolf</h1>
+            <p class="subtitle">Automated Game Narrator</p>
+        </header>
+
+        <div id="setup-phase">
+            <section class="section">
+                <h2>Select Roles</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    Choose the roles for your game. You need at least 3 more cards than players (3 go in the center).
+                </p>
+                <div class="roles-grid" id="roles-container"></div>
+
+                <div class="summary" id="summary">
+                    <h3>Selected Roles (<span id="role-count">0</span>)</h3>
+                    <div class="summary-list" id="summary-list"></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Settings</h2>
+                <div class="settings-row">
+                    <label>Action Time (seconds):</label>
+                    <input type="range" id="action-time" min="5" max="30" value="10">
+                    <span id="action-time-display">10s</span>
+                </div>
+                <div class="settings-row">
+                    <label>Speech Rate:</label>
+                    <input type="range" id="speech-rate" min="0.5" max="1.5" step="0.1" value="0.9">
+                    <span id="speech-rate-display">0.9x</span>
+                </div>
+                <div class="settings-row">
+                    <label>Voice:</label>
+                    <select id="voice-select"></select>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="controls">
+                    <button class="btn btn-primary" id="start-btn" disabled>Start Night Phase</button>
+                    <button class="btn btn-secondary" id="test-voice-btn">Test Voice</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="narrator-phase" class="hidden">
+            <section class="section narrator-display active">
+                <div class="role-queue" id="role-queue"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <h2 class="narrator-role" id="current-role">Preparing...</h2>
+                <p class="narrator-text" id="narrator-text">The night phase is about to begin...</p>
+                <div class="narrator-timer" id="timer"></div>
+                <div class="controls">
+                    <button class="btn btn-secondary" id="skip-btn">Skip</button>
+                    <button class="btn btn-secondary" id="pause-btn">Pause</button>
+                    <button class="btn btn-primary hidden" id="end-btn">End Night</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>One Night Ultimate Werewolf Narrator - Use headphones for the best experience!</p>
+    </footer>
+
+    <script>
+        // Role definitions with their scripts and order
+        const ROLES = {
+            // Werewolf Team
+            werewolf: {
+                name: 'Werewolf',
+                icon: '🐺',
+                team: 'werewolf',
+                order: 4,
+                maxCount: 2,
+                wakeScript: 'Werewolves, wake up and look for other werewolves.',
+                actionScript: 'If there is only one werewolf, you may look at one center card.',
+                sleepScript: 'Werewolves, close your eyes.'
+            },
+            minion: {
+                name: 'Minion',
+                icon: '👹',
+                team: 'werewolf',
+                order: 5,
+                maxCount: 1,
+                wakeScript: 'Minion, wake up. Werewolves, stick out your thumb so the Minion can see who you are.',
+                actionScript: 'Minion, look for the werewolves. You are on the werewolf team.',
+                sleepScript: 'Werewolves, put your thumbs down. Minion, close your eyes.'
+            },
+
+            // Village Team
+            doppelganger: {
+                name: 'Doppelgänger',
+                icon: '👥',
+                team: 'village',
+                order: 1,
+                maxCount: 1,
+                wakeScript: 'Doppelgänger, wake up and look at another player\'s card.',
+                actionScript: 'You are now that role. If your new role acts tonight, do it now before other players wake up.',
+                sleepScript: 'Doppelgänger, close your eyes.'
+            },
+            seer: {
+                name: 'Seer',
+                icon: '🔮',
+                team: 'village',
+                order: 7,
+                maxCount: 1,
+                wakeScript: 'Seer, wake up.',
+                actionScript: 'You may look at another player\'s card or two cards from the center.',
+                sleepScript: 'Seer, close your eyes.'
+            },
+            robber: {
+                name: 'Robber',
+                icon: '🦹',
+                team: 'village',
+                order: 8,
+                maxCount: 1,
+                wakeScript: 'Robber, wake up.',
+                actionScript: 'You may exchange your card with another player\'s card, then look at your new card.',
+                sleepScript: 'Robber, close your eyes.'
+            },
+            troublemaker: {
+                name: 'Troublemaker',
+                icon: '🃏',
+                team: 'village',
+                order: 9,
+                maxCount: 1,
+                wakeScript: 'Troublemaker, wake up.',
+                actionScript: 'You may exchange cards between two other players.',
+                sleepScript: 'Troublemaker, close your eyes.'
+            },
+            drunk: {
+                name: 'Drunk',
+                icon: '🍺',
+                team: 'village',
+                order: 10,
+                maxCount: 1,
+                wakeScript: 'Drunk, wake up.',
+                actionScript: 'Exchange your card with a card from the center. Do not look at your new card.',
+                sleepScript: 'Drunk, close your eyes.'
+            },
+            insomniac: {
+                name: 'Insomniac',
+                icon: '😵',
+                team: 'village',
+                order: 11,
+                maxCount: 1,
+                wakeScript: 'Insomniac, wake up.',
+                actionScript: 'Look at your card. It may have changed during the night.',
+                sleepScript: 'Insomniac, close your eyes.'
+            },
+            mason: {
+                name: 'Mason',
+                icon: '🤝',
+                team: 'village',
+                order: 6,
+                maxCount: 2,
+                wakeScript: 'Masons, wake up and look for other Masons.',
+                actionScript: 'If you are the only Mason, no one else will wake up.',
+                sleepScript: 'Masons, close your eyes.'
+            },
+            hunter: {
+                name: 'Hunter',
+                icon: '🏹',
+                team: 'village',
+                order: 0,
+                maxCount: 1,
+                hasNightAction: false
+            },
+            villager: {
+                name: 'Villager',
+                icon: '👨‍🌾',
+                team: 'village',
+                order: 0,
+                maxCount: 3,
+                hasNightAction: false
+            },
+
+            // Tanner (Third Party)
+            tanner: {
+                name: 'Tanner',
+                icon: '🪦',
+                team: 'tanner',
+                order: 0,
+                maxCount: 1,
+                hasNightAction: false
+            },
+
+            // Additional roles
+            mysticWolf: {
+                name: 'Mystic Wolf',
+                icon: '🌑',
+                team: 'werewolf',
+                order: 4.5,
+                maxCount: 1,
+                wakeScript: 'Mystic Wolf, wake up.',
+                actionScript: 'You may look at one other player\'s card.',
+                sleepScript: 'Mystic Wolf, close your eyes.'
+            },
+            alphaWolf: {
+                name: 'Alpha Wolf',
+                icon: '🐾',
+                team: 'werewolf',
+                order: 4.6,
+                maxCount: 1,
+                wakeScript: 'Alpha Wolf, wake up.',
+                actionScript: 'Exchange the center Werewolf card with any other player\'s card.',
+                sleepScript: 'Alpha Wolf, close your eyes.'
+            },
+            witch: {
+                name: 'Witch',
+                icon: '🧙‍♀️',
+                team: 'village',
+                order: 9.5,
+                maxCount: 1,
+                wakeScript: 'Witch, wake up.',
+                actionScript: 'You may look at a center card. If you do, you must swap it with any player\'s card.',
+                sleepScript: 'Witch, close your eyes.'
+            },
+            villageIdiot: {
+                name: 'Village Idiot',
+                icon: '🤪',
+                team: 'village',
+                order: 9.7,
+                maxCount: 1,
+                wakeScript: 'Village Idiot, wake up.',
+                actionScript: 'You may move everyone\'s card except yours one position to the left or right.',
+                sleepScript: 'Village Idiot, close your eyes.'
+            },
+            revealer: {
+                name: 'Revealer',
+                icon: '👁️',
+                team: 'village',
+                order: 10.5,
+                maxCount: 1,
+                wakeScript: 'Revealer, wake up.',
+                actionScript: 'You may flip over another player\'s card. If it\'s a Werewolf or Tanner, flip it back.',
+                sleepScript: 'Revealer, close your eyes.'
+            },
+            curator: {
+                name: 'Curator',
+                icon: '🎭',
+                team: 'village',
+                order: 10.8,
+                maxCount: 1,
+                wakeScript: 'Curator, wake up.',
+                actionScript: 'You may place an artifact token face down on any player\'s card.',
+                sleepScript: 'Curator, close your eyes.'
+            },
+            sentinel: {
+                name: 'Sentinel',
+                icon: '🛡️',
+                team: 'village',
+                order: 0.5,
+                maxCount: 1,
+                wakeScript: 'Sentinel, wake up.',
+                actionScript: 'You may place a shield token on any player\'s card except yours. That card cannot be viewed or moved.',
+                sleepScript: 'Sentinel, close your eyes.'
+            },
+            apprenticeSeer: {
+                name: 'Apprentice Seer',
+                icon: '📿',
+                team: 'village',
+                order: 7.5,
+                maxCount: 1,
+                wakeScript: 'Apprentice Seer, wake up.',
+                actionScript: 'You may look at one card from the center.',
+                sleepScript: 'Apprentice Seer, close your eyes.'
+            },
+            paranormalInvestigator: {
+                name: 'P.I.',
+                icon: '🔍',
+                team: 'village',
+                order: 7.2,
+                maxCount: 1,
+                wakeScript: 'Paranormal Investigator, wake up.',
+                actionScript: 'You may look at up to 2 other player\'s cards. If you see a Werewolf or Tanner, you become that role and stop looking.',
+                sleepScript: 'Paranormal Investigator, close your eyes.'
+            },
+            bodyguard: {
+                name: 'Bodyguard',
+                icon: '💪',
+                team: 'village',
+                order: 0,
+                maxCount: 1,
+                hasNightAction: false
+            },
+            prince: {
+                name: 'Prince',
+                icon: '👑',
+                team: 'village',
+                order: 0,
+                maxCount: 1,
+                hasNightAction: false
+            },
+            dreamWolf: {
+                name: 'Dream Wolf',
+                icon: '💤',
+                team: 'werewolf',
+                order: 0,
+                maxCount: 1,
+                hasNightAction: false
+            }
+        };
+
+        // State
+        let selectedRoles = {};
+        let synth = window.speechSynthesis;
+        let voices = [];
+        let currentVoice = null;
+        let isNarrating = false;
+        let isPaused = false;
+        let currentTimeout = null;
+        let currentRoleIndex = 0;
+        let nightRoles = [];
+
+        // DOM Elements
+        const rolesContainer = document.getElementById('roles-container');
+        const summaryList = document.getElementById('summary-list');
+        const roleCountDisplay = document.getElementById('role-count');
+        const startBtn = document.getElementById('start-btn');
+        const testVoiceBtn = document.getElementById('test-voice-btn');
+        const setupPhase = document.getElementById('setup-phase');
+        const narratorPhase = document.getElementById('narrator-phase');
+        const currentRoleDisplay = document.getElementById('current-role');
+        const narratorTextDisplay = document.getElementById('narrator-text');
+        const timerDisplay = document.getElementById('timer');
+        const progressFill = document.getElementById('progress-fill');
+        const roleQueue = document.getElementById('role-queue');
+        const skipBtn = document.getElementById('skip-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const endBtn = document.getElementById('end-btn');
+        const actionTimeSlider = document.getElementById('action-time');
+        const actionTimeDisplay = document.getElementById('action-time-display');
+        const speechRateSlider = document.getElementById('speech-rate');
+        const speechRateDisplay = document.getElementById('speech-rate-display');
+        const voiceSelect = document.getElementById('voice-select');
+
+        // Initialize
+        function init() {
+            renderRoles();
+            loadVoices();
+            setupEventListeners();
+
+            // Voices might load async
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        function loadVoices() {
+            voices = synth.getVoices();
+            voiceSelect.innerHTML = '';
+
+            // Prefer English voices
+            const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+            const sortedVoices = [...englishVoices, ...voices.filter(v => !v.lang.startsWith('en'))];
+
+            sortedVoices.forEach((voice, i) => {
+                const option = document.createElement('option');
+                option.value = voices.indexOf(voice);
+                option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.default || (voice.name.includes('Google') && voice.lang === 'en-US')) {
+                    option.selected = true;
+                    currentVoice = voice;
+                }
+                voiceSelect.appendChild(option);
+            });
+
+            if (!currentVoice && voices.length > 0) {
+                currentVoice = voices[0];
+            }
+        }
+
+        function renderRoles() {
+            rolesContainer.innerHTML = '';
+
+            Object.entries(ROLES).forEach(([key, role]) => {
+                const card = document.createElement('div');
+                card.className = `role-card team-${role.team}`;
+                card.dataset.role = key;
+
+                const count = selectedRoles[key] || 0;
+                if (count > 0) card.classList.add('selected');
+
+                card.innerHTML = `
+                    <div class="role-icon">${role.icon}</div>
+                    <div class="role-name">${role.name}</div>
+                    <div class="role-count">
+                        <button class="minus-btn" data-role="${key}">-</button>
+                        <span>${count}</span>
+                        <button class="plus-btn" data-role="${key}">+</button>
+                    </div>
+                `;
+
+                rolesContainer.appendChild(card);
+            });
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let totalCount = 0;
+            summaryList.innerHTML = '';
+
+            Object.entries(selectedRoles).forEach(([key, count]) => {
+                if (count > 0) {
+                    totalCount += count;
+                    const role = ROLES[key];
+                    const item = document.createElement('span');
+                    item.className = 'summary-item';
+                    item.textContent = `${role.icon} ${role.name}${count > 1 ? ` x${count}` : ''}`;
+                    summaryList.appendChild(item);
+                }
+            });
+
+            roleCountDisplay.textContent = totalCount;
+            startBtn.disabled = totalCount < 3;
+        }
+
+        function setupEventListeners() {
+            // Role selection
+            rolesContainer.addEventListener('click', (e) => {
+                const plusBtn = e.target.closest('.plus-btn');
+                const minusBtn = e.target.closest('.minus-btn');
+
+                if (plusBtn) {
+                    const roleKey = plusBtn.dataset.role;
+                    const role = ROLES[roleKey];
+                    const current = selectedRoles[roleKey] || 0;
+                    if (current < role.maxCount) {
+                        selectedRoles[roleKey] = current + 1;
+                        renderRoles();
+                    }
+                } else if (minusBtn) {
+                    const roleKey = minusBtn.dataset.role;
+                    const current = selectedRoles[roleKey] || 0;
+                    if (current > 0) {
+                        selectedRoles[roleKey] = current - 1;
+                        if (selectedRoles[roleKey] === 0) {
+                            delete selectedRoles[roleKey];
+                        }
+                        renderRoles();
+                    }
+                }
+            });
+
+            // Settings
+            actionTimeSlider.addEventListener('input', () => {
+                actionTimeDisplay.textContent = `${actionTimeSlider.value}s`;
+            });
+
+            speechRateSlider.addEventListener('input', () => {
+                speechRateDisplay.textContent = `${speechRateSlider.value}x`;
+            });
+
+            voiceSelect.addEventListener('change', () => {
+                currentVoice = voices[voiceSelect.value];
+            });
+
+            // Test voice
+            testVoiceBtn.addEventListener('click', () => {
+                speak('Welcome to One Night Ultimate Werewolf. I am your narrator.');
+            });
+
+            // Start game
+            startBtn.addEventListener('click', startNightPhase);
+
+            // Narrator controls
+            skipBtn.addEventListener('click', skipCurrentRole);
+            pauseBtn.addEventListener('click', togglePause);
+            endBtn.addEventListener('click', endNightPhase);
+        }
+
+        function speak(text) {
+            return new Promise((resolve) => {
+                // Cancel any ongoing speech
+                synth.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = currentVoice;
+                utterance.rate = parseFloat(speechRateSlider.value);
+                utterance.pitch = 0.9;
+                utterance.volume = 1;
+
+                utterance.onend = () => resolve();
+                utterance.onerror = () => resolve();
+
+                synth.speak(utterance);
+            });
+        }
+
+        function wait(ms) {
+            return new Promise((resolve) => {
+                currentTimeout = setTimeout(resolve, ms);
+            });
+        }
+
+        async function startNightPhase() {
+            // Prepare night roles
+            nightRoles = [];
+            Object.entries(selectedRoles).forEach(([key, count]) => {
+                const role = ROLES[key];
+                if (role.hasNightAction !== false && role.wakeScript) {
+                    nightRoles.push({ key, ...role, count });
+                }
+            });
+
+            // Sort by order
+            nightRoles.sort((a, b) => a.order - b.order);
+
+            // Switch to narrator view
+            setupPhase.classList.add('hidden');
+            narratorPhase.classList.remove('hidden');
+
+            // Render role queue
+            renderRoleQueue();
+
+            isNarrating = true;
+            isPaused = false;
+            currentRoleIndex = 0;
+
+            // Start narration
+            await runNightPhase();
+        }
+
+        function renderRoleQueue() {
+            roleQueue.innerHTML = '';
+            nightRoles.forEach((role, i) => {
+                const item = document.createElement('span');
+                item.className = 'queue-item';
+                item.textContent = `${role.icon} ${role.name}`;
+                item.id = `queue-${i}`;
+                roleQueue.appendChild(item);
+            });
+        }
+
+        function updateQueueDisplay() {
+            nightRoles.forEach((role, i) => {
+                const item = document.getElementById(`queue-${i}`);
+                item.classList.remove('active', 'done');
+                if (i < currentRoleIndex) {
+                    item.classList.add('done');
+                } else if (i === currentRoleIndex) {
+                    item.classList.add('active');
+                }
+            });
+
+            const progress = ((currentRoleIndex + 1) / (nightRoles.length + 1)) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        async function runNightPhase() {
+            // Opening
+            currentRoleDisplay.textContent = '🌙 Night Falls';
+            narratorTextDisplay.textContent = 'Everyone, close your eyes...';
+            timerDisplay.textContent = '';
+
+            await speak('Everyone, close your eyes.');
+            await wait(2000);
+
+            // Process each role
+            for (currentRoleIndex = 0; currentRoleIndex < nightRoles.length; currentRoleIndex++) {
+                if (!isNarrating) break;
+
+                while (isPaused) {
+                    await wait(100);
+                }
+
+                const role = nightRoles[currentRoleIndex];
+                updateQueueDisplay();
+
+                // Wake up
+                currentRoleDisplay.textContent = `${role.icon} ${role.name}`;
+                narratorTextDisplay.textContent = role.wakeScript;
+                timerDisplay.textContent = '';
+
+                await speak(role.wakeScript);
+                await wait(1000);
+
+                // Action
+                if (role.actionScript) {
+                    narratorTextDisplay.textContent = role.actionScript;
+                    await speak(role.actionScript);
+                }
+
+                // Timer
+                const actionTime = parseInt(actionTimeSlider.value);
+                for (let i = actionTime; i > 0 && isNarrating; i--) {
+                    while (isPaused) {
+                        await wait(100);
+                    }
+                    timerDisplay.textContent = i;
+                    await wait(1000);
+                }
+
+                if (!isNarrating) break;
+
+                // Sleep
+                narratorTextDisplay.textContent = role.sleepScript;
+                timerDisplay.textContent = '';
+
+                await speak(role.sleepScript);
+                await wait(2000);
+            }
+
+            if (isNarrating) {
+                // Closing
+                currentRoleDisplay.textContent = '☀️ Dawn Breaks';
+                narratorTextDisplay.textContent = 'Everyone, wake up!';
+                timerDisplay.textContent = '';
+                updateQueueDisplay();
+
+                await speak('Everyone, wake up! The night phase is over. You have a few minutes to discuss and then vote on who to eliminate.');
+
+                endBtn.classList.remove('hidden');
+                skipBtn.classList.add('hidden');
+                pauseBtn.classList.add('hidden');
+            }
+        }
+
+        function skipCurrentRole() {
+            if (currentTimeout) {
+                clearTimeout(currentTimeout);
+                currentTimeout = null;
+            }
+            synth.cancel();
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+
+            if (isPaused) {
+                synth.pause();
+            } else {
+                synth.resume();
+            }
+        }
+
+        function endNightPhase() {
+            isNarrating = false;
+            isPaused = false;
+            synth.cancel();
+
+            if (currentTimeout) {
+                clearTimeout(currentTimeout);
+            }
+
+            // Reset UI
+            setupPhase.classList.remove('hidden');
+            narratorPhase.classList.add('hidden');
+            endBtn.classList.add('hidden');
+            skipBtn.classList.remove('hidden');
+            pauseBtn.classList.remove('hidden');
+            pauseBtn.textContent = 'Pause';
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
